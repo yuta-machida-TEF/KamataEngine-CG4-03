@@ -1,10 +1,25 @@
 #pragma once
 #include "KamataEngine.h"
+#include"Particle.h"
+using namespace KamataEngine;
 
 // ゲームシーン
 class GameScene {
 
-	public:
+public:
+
+	//パーティクル3Dモデルデータ
+	Model* modelParticle_ = nullptr;
+	//パーティクル
+	Particle* particle_ = nullptr;
+
+	KamataEngine::Vector3 position = {0.0f, 0.0f, 0.0f};
+
+	~GameScene();
+
+	//カメラ
+	Camera camera_;
+
 	// 初期化
 	void Initialize();
 
