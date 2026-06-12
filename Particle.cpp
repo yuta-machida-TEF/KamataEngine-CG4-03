@@ -20,12 +20,9 @@ void Particle::Initialize(Model * model, Vector3 position) {
 
 void Particle::Update()
 {
-	//移動
-	worldTransform_.translation_ += {0.0f, 0.1f, 0.0f}; 
-
 
     //行列を定数バッファに転送
-	//worldTransform_.TransferMatrix();
+	worldTransform_.TransferMatrix();
 	
 	worldTransform_.UpdateMatrix();
 	

@@ -11,7 +11,7 @@ public:
 	//パーティクル3Dモデルデータ
 	Model* modelParticle_ = nullptr;
 	//パーティクル
-	Particle* particle_ = nullptr;
+	std::list<Particle*> particles_;
 
 	KamataEngine::Vector3 position = {0.0f, 0.0f, 0.0f};
 
