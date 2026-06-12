@@ -1,6 +1,6 @@
 #include "Particle.h"
 
-void Particle::Initialize(KamataEngine::Model * model, KamataEngine::Vector3 position) {
+void Particle::Initialize(Model * model, Vector3 position) {
 	//NuLLポインタチェック
 	assert(model);
 
@@ -9,6 +9,7 @@ void Particle::Initialize(KamataEngine::Model * model, KamataEngine::Vector3 pos
 	//ワールドトランスフォームの初期化
 	worldTransform_.translation_ = position;
 
+	worldTransform_.Initialize();
 
 }
 
@@ -18,7 +19,8 @@ void Particle::Update()
 	worldTransform_.TransferMatrix();
 }
 
-void Particle::Draw()
+void Particle::Draw(Camera& camera)
 {
-
+	//3Dモデルを描画
+	model_->Draw(worldTransform_, camera);
 }

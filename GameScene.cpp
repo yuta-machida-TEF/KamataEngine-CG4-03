@@ -1,4 +1,5 @@
 #include "GameScene.h"
+#include"math/MathUtility.h"
 
 using namespace KamataEngine;
 
@@ -34,8 +35,14 @@ void GameScene::Update()
 
 void GameScene::Draw() 
 {
+	//3Dモデル描画前処理
+	Model::PreDraw();
+
 	//パーティクルの描画
-	particle_->Draw();
+	particle_->Draw(camera_);
+
+	//3Dモデル描画後処理
+	Model::PostDraw();
 }
 
 
