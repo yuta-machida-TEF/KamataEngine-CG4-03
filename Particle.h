@@ -8,6 +8,13 @@ class Particle
 {
 public:
 
+	//色変更オブジェクト
+	ObjectColor objectColor_;
+	//色の数値
+	//x = 赤(R) y = 緑(G) z = 青(B) w = アルファ(A：透明度)
+	Vector4 color_;
+
+
 	//初期化
 	void Initialize(Model* model,Vector3 position);
 
