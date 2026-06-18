@@ -17,6 +17,19 @@ public:
 	//移動量
 	Vector3 velocity_;
 
+	//終了フラグ
+	bool isFinished_ = false;
+	//経過時間カウント
+	float counter_ = 0.0f;
+	//存続時間(消滅までの時間)<秒>
+	const float kDuration = 1.0f;
+
+	//デスフラグのgetter
+	bool IFinished() 
+	{
+		return isFinished_;
+	}
+
 	//初期化
 	void Initialize(Model* model,Vector3 position,Vector3 velocity);
 

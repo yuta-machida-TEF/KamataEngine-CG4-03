@@ -4,7 +4,7 @@
 
 std::random_device seedGenerator;
 std::mt19937 randomEngine(seedGenerator());
-std::uniform_real_distribution<float> distribution(-1.0f, 1.0f);
+std::uniform_real_distribution<float> distribution(-0.3f, 0.3f);
 
 using namespace KamataEngine;
 using namespace MathUtility;
@@ -52,11 +52,22 @@ void GameScene::Initialize() {
 
 void GameScene::Update()
 {
+	
 	for (Particle* particle :particles_)
 	{
 		// パーティクルの更新
 		particle->Update();
 	}
+
+	// 終了フラグの立ったらパーティクルが消える
+	particles_.remove_if([](Particle* partice) {
+		if (partice->IFinished() == true)
+		{
+			partice->isFinished_;
+			return true;
+		}
+		return false;
+	});
 }
 
 void GameScene::Draw() 
