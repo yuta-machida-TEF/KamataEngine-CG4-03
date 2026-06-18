@@ -1,7 +1,13 @@
 #include "GameScene.h"
 #include"math/MathUtility.h"
+#include<random>
+
+std::random_device seedGenerator;
+std::mt19937 randomEngine(seedGenerator());
+std::uniform_real_distribution<float> distribution(-1.0f, 1.0f);
 
 using namespace KamataEngine;
+using namespace MathUtility;
 
 GameScene::~GameScene()
 {
@@ -28,12 +34,18 @@ void GameScene::Initialize() {
 		// パーティクルの生成
 		Particle* particle = new Particle();
 		//位置
-		Vector3 positions = {0.5f * i, 0.0f, 0.0f};
+		Vector3 position = {0.0f, 0.0f, 0.0f};
+
+		Vector3 velocity = {distribution(randomEngine), distribution(randomEngine), 0};
+
 		//初期化
-		particle->Initialize(modelParticle_, positions);
+		particle->Initialize(modelParticle_, position,velocity);
 		//リストに追加
 		particles_.push_back(particle);
 
+		Normalize(velocity);
+		velocity *= distribution(randomEngine);
+		velocity *= 0.1f;
 	}
 
 }

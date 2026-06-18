@@ -1,12 +1,17 @@
 #include "Particle.h"
 using namespace MathUtility;
 
-void Particle::Initialize(Model * model, Vector3 position) {
+void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) {
 	//NuLLポインタチェック
 	assert(model);
 
 	//引数をメンバー変数として受け取るところ
 	model_ = model;
+	velocity_ = velocity;
+
+	//大きさ
+	worldTransform_.scale_ = {0.5f, 0.5f, 0.5f};
+
 	//ワールドトランスフォームの初期化
 	worldTransform_.translation_ = position;
 
@@ -28,6 +33,8 @@ void Particle::Update()
 	
 	//色変更オブジェクトに色の数値を設定する
 	objectColor_.SetColor(color_);
+
+	worldTransform_.translation_ += velocity_;
 }
 
 void Particle::Draw(Camera& camera)
