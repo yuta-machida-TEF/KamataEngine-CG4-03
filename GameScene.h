@@ -18,6 +18,9 @@ public:
 	//カメラ
 	Camera camera_;
 
+	// パーティクル発生
+	void ParticleBorn(Vector3 position);
+
 	// 初期化
 	void Initialize();
 
