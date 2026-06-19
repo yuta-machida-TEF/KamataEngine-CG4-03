@@ -1,7 +1,6 @@
 #pragma once
-#include "KamataEngine.h"
 #include"Particle.h"
-using namespace KamataEngine;
+#include "KamataEngine.h"
 
 // ゲームシーン
 class GameScene {
@@ -9,14 +8,14 @@ class GameScene {
 public:
 
 	//パーティクル3Dモデルデータ
-	Model* modelParticle_ = nullptr;
+	KamataEngine::Model* modelParticle_ = nullptr;
 	//パーティクル
 	std::list<Particle*> particles_;
 
 	~GameScene();
 
 	//カメラ
-	Camera camera_;
+	KamataEngine::Camera camera_;
 
 	// パーティクル発生
 	void ParticleBorn(Vector3 position);
